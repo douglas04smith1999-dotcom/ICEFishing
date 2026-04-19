@@ -1,0 +1,29 @@
+{
+  "name": "Ice Fishing",
+  "short_name": "Ice Fishing",
+  "icons": [
+    {
+      "src": "/images/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icons/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icons/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icons/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "display": "standalone",
+  "background_color": "#0A2647",
+  "theme_color": "#0A2647"
+}

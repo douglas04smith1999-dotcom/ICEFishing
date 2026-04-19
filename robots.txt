@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+Disallow: /assets/
+Disallow: /*.bak
+Disallow: /*.tmp
+
+Sitemap: https://icefishinggame1.casino/sitemap.xml
+Host: https://icefishinggame1.casino
+Crawl-delay: 1
+
+User-agent: Googlebot
+Allow: /
+Disallow: /cdn-cgi/
+Crawl-delay: 0.5
+
+User-agent: Yandex
+Allow: /
+Disallow: /cdn-cgi/
+Crawl-delay: 1

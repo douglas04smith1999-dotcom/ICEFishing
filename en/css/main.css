@@ -1,0 +1,859 @@
+/* Основные переменные */
+:root {
+    --primary-blue: #0A2647;
+    --secondary-blue: #144272;
+    --accent-blue: #205295;
+    --light-blue: #00B4D8;
+    --bright-blue: #90E0EF;
+    --white-blue: #CAF0F8;
+    --orange: #FFA500;
+    --red: #FF6464;
+    --green: #4CAF50;
+    
+    --gradient-bg: linear-gradient(180deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+    --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    --gradient-button: linear-gradient(45deg, var(--light-blue), var(--accent-blue));
+    
+    --shadow-light: 0 5px 15px rgba(0,0,0,0.2);
+    --shadow-medium: 0 10px 30px rgba(0,0,0,0.3);
+    --shadow-heavy: 0 20px 50px rgba(0,0,0,0.4);
+    
+    --border-radius: 25px;
+    --border-radius-sm: 15px;
+}
+
+/* Сброс и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+}
+
+body {
+    background: var(--gradient-bg);
+    color: white;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Фоновый баннер */
+.background-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.15;
+    z-index: -2;
+    transition: transform 0.1s linear;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, 
+        rgba(10, 38, 71, 0.95) 0%,
+        rgba(32, 82, 149, 0.7) 100%);
+    z-index: -1;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Плавающие элементы - ДОБАВЛЕНО */
+.floating-element {
+    position: fixed;
+    font-size: 24px;
+    font-weight: bold;
+    color: rgba(0, 180, 216, 0.3);
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(0, 180, 216, 0.5);
+    white-space: nowrap;
+}
+
+/* Анимация плавания */
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0) translateX(0); 
+    }
+    25% { 
+        transform: translateY(-20px) translateX(10px); 
+    }
+    50% { 
+        transform: translateY(0) translateX(20px); 
+    }
+    75% { 
+        transform: translateY(20px) translateX(10px); 
+    }
+}
+
+/* Шапка */
+header {
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--light-blue);
+    text-shadow: 0 2px 10px rgba(0, 180, 216, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logo i {
+    font-size: 32px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: var(--white-blue);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav a:hover {
+    background: rgba(0, 180, 216, 0.2);
+    color: white;
+}
+
+/* Герой секция */
+.hero {
+    text-align: center;
+    padding: 100px 0;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 4.5rem; /* Уменьшено с 5rem */
+    font-weight: 900;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: linear-gradient(45deg, var(--light-blue), var(--bright-blue), var(--white-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 25px rgba(0, 180, 216, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.3rem; /* Уменьшено с 1.5rem */
+    color: var(--white-blue);
+    max-width: 800px;
+    margin: 0 auto 50px;
+    line-height: 1.8;
+}
+
+.highlight {
+    color: var(--light-blue);
+    font-weight: bold;
+}
+
+.big-orange {
+    color: var(--orange);
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
+}
+
+/* Кнопки */
+.hero-buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 18px 45px; /* Уменьшено с 20px 50px */
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem; /* Уменьшено с 1.2rem */
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-play {
+    background: var(--gradient-button);
+    color: white;
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-play:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 180, 216, 0.4);
+}
+
+.btn-demo {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid var(--light-blue);
+    backdrop-filter: blur(10px);
+}
+
+.btn-demo:hover {
+    background: rgba(0, 180, 216, 0.2);
+    transform: translateY(-5px);
+}
+
+.btn-play-large {
+    padding: 22px 60px; /* Уменьшено с 25px 70px */
+    font-size: 1.3rem; /* Уменьшено с 1.5rem */
+    margin-top: 30px;
+}
+
+/* Секции с картинками */
+.section-with-image {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin: 100px 0;
+}
+
+.section-with-image.reverse {
+    direction: rtl;
+}
+
+.section-with-image.reverse > * {
+    direction: ltr;
+}
+
+.content-card {
+    background: var(--gradient-card);
+    border-radius: var(--border-radius);
+    padding: 45px; /* Уменьшено с 50px */
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.content-card:hover {
+    border-color: var(--light-blue);
+    box-shadow: var(--shadow-heavy);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    color: var(--light-blue);
+}
+
+.card-title i {
+    font-size: 36px; /* Уменьшено с 40px */
+}
+
+.card-title h2 {
+    font-size: 2.2rem; /* Уменьшено с 2.5rem */
+    font-weight: 700;
+}
+
+.card-content {
+    color: var(--white-blue);
+    font-size: 1rem; /* Уменьшено с 1.1rem */
+    line-height: 1.8;
+}
+
+/* Изображения */
+.image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-image {
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: var(--shadow-heavy);
+    border: 4px solid var(--light-blue);
+    transition: all 0.3s ease;
+}
+
+.game-image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 180, 216, 0.3);
+}
+
+/* Правила игры */
+.rules-list {
+    margin-top: 30px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px; /* Уменьшено с 20px */
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 15px;
+    border-left: 4px solid var(--light-blue);
+}
+
+.rule-item i {
+    font-size: 28px; /* Уменьшено с 30px */
+    color: var(--light-blue);
+    min-width: 50px;
+}
+
+.rule-item h3 {
+    color: white;
+    margin-bottom: 5px;
+    font-size: 1.2rem; /* Уменьшено с 1.3rem */
+}
+
+.rule-item p {
+    color: var(--white-blue);
+    font-size: 0.95rem; /* Уменьшено с 1rem */
+}
+
+/* Бонусы */
+.bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.bonus-item {
+    text-align: center;
+    padding: 22px; /* Уменьшено с 25px */
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius-sm);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.bonus-item:hover {
+    border-color: var(--light-blue);
+    transform: translateY(-5px);
+}
+
+.bonus-icon {
+    font-size: 36px; /* Уменьшено с 40px */
+    color: var(--light-blue);
+    margin-bottom: 15px;
+    height: 60px; /* Уменьшено с 70px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bonus-item h3 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 1.2rem; /* Уменьшено с 1.3rem */
+}
+
+.bonus-item p {
+    color: var(--white-blue);
+    font-size: 0.9rem; /* Уменьшено с 0.95rem */
+}
+
+/* Множители - ФИКС ДЛЯ ТЕКСТА */
+#multipliers {
+    margin: 100px 0;
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem; /* Уменьшено с 3rem */
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.section-title p {
+    color: var(--white-blue);
+    font-size: 1.1rem; /* Уменьшено с 1.3rem */
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.multiplier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px; /* Уменьшено с 30px */
+}
+
+.multiplier-card {
+    background: rgba(0, 180, 216, 0.1);
+    padding: 35px 20px; /* Уменьшено с 50px 30px */
+    border-radius: var(--border-radius);
+    border: 3px solid rgba(0, 180, 216, 0.3);
+    transition: all 0.3s ease;
+    min-height: 180px; /* Фиксированная высота */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.multiplier-card:hover {
+    background: rgba(0, 180, 216, 0.2);
+    border-color: var(--light-blue);
+    transform: scale(1.05);
+}
+
+.multiplier-value {
+    font-size: 3rem; /* Уменьшено с 4rem */
+    font-weight: 900;
+    color: var(--light-blue);
+    text-shadow: 0 0 25px rgba(0, 180, 216, 0.5);
+    margin-bottom: 10px; /* Уменьшено с 15px */
+    min-height: 60px; /* Уменьшено с 80px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    word-break: break-word; /* Перенос длинных слов */
+    padding: 0 10px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Особые стили для длинных текстов типа "BIG ORANGES" */
+.multiplier-value:not([data-target]) {
+    font-size: 2.5rem; /* Еще меньше для текста без чисел */
+    line-height: 1.1;
+    word-spacing: -2px;
+}
+
+.multiplier-label {
+    color: white;
+    font-size: 0.95rem; /* Уменьшено с 1.4rem */
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 0 10px;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Ограничиваем 2 строками */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 2.6em; /* Фиксируем высоту */
+    width: 100%;
+}
+
+/* Особенности */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: var(--gradient-card);
+    padding: 35px 25px; /* Уменьшено с 40px 30px */
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--light-blue);
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    font-size: 45px; /* Уменьшено с 50px */
+    color: var(--light-blue);
+    margin-bottom: 20px; /* Уменьшено с 25px */
+    height: 70px; /* Уменьшено с 80px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-card h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 1.3rem; /* Уменьшено с 1.5rem */
+}
+
+.feature-card p {
+    color: var(--white-blue);
+    line-height: 1.6;
+    font-size: 0.95rem; /* Уменьшено с 1rem */
+}
+
+/* Демо игра */
+.demo-container {
+    background: var(--gradient-card);
+    border-radius: var(--border-radius);
+    padding: 45px; /* Уменьшено с 50px */
+    margin-top: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.demo-game {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.demo-screen {
+    background: #0A2647;
+    border-radius: 20px;
+    padding: 35px; /* Уменьшено с 40px */
+    margin-bottom: 30px;
+    border: 3px solid var(--light-blue);
+    min-height: 280px; /* Уменьшено с 300px */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reels {
+    display: flex;
+    gap: 20px;
+}
+
+.reel {
+    width: 90px; /* Уменьшено с 100px */
+    height: 135px; /* Уменьшено с 150px */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    border: 2px solid var(--light-blue);
+}
+
+.demo-controls {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px; /* Уменьшено с 30px */
+}
+
+.balance-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px; /* Уменьшено с 30px */
+    font-size: 1.1rem; /* Уменьшено с 1.3rem */
+    font-weight: 600;
+    color: white;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-control {
+    padding: 13px 25px; /* Уменьшено с 15px 30px */
+    background: rgba(0, 180, 216, 0.2);
+    border: 2px solid var(--light-blue);
+    border-radius: 15px;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem; /* Уменьшено с 1.1rem */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-control:hover {
+    background: rgba(0, 180, 216, 0.4);
+    transform: translateY(-3px);
+}
+
+.btn-spin {
+    background: var(--gradient-button);
+    padding: 18px 45px; /* Уменьшено с 20px 50px */
+    font-size: 1.1rem; /* Уменьшено с 1.3rem */
+}
+
+/* Секция игры */
+.play-section {
+    background: var(--gradient-card);
+    border-radius: var(--border-radius);
+    padding: 70px 45px; /* Уменьшено с 80px 50px */
+    text-align: center;
+    margin: 100px 0;
+    border: 2px solid var(--light-blue);
+}
+
+.play-content h2 {
+    font-size: 2.5rem; /* Уменьшено с 3rem */
+    color: white;
+    margin-bottom: 20px;
+}
+
+.play-content p {
+    color: var(--white-blue);
+    font-size: 1.1rem; /* Уменьшено с 1.3rem */
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+/* Футер */
+footer {
+    background: rgba(10, 38, 71, 0.9);
+    padding: 60px 0 30px; /* Уменьшено с 70px 0 30px */
+    margin-top: 100px;
+    border-top: 2px solid rgba(0, 180, 216, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px; /* Уменьшено с 50px */
+    margin-bottom: 40px; /* Уменьшено с 50px */
+}
+
+.footer-section h3 {
+    color: var(--light-blue);
+    margin-bottom: 20px; /* Уменьшено с 25px */
+    font-size: 1.3rem; /* Уменьшено с 1.4rem */
+}
+
+.footer-section p, 
+.footer-section li {
+    color: var(--white-blue);
+    margin-bottom: 10px; /* Уменьшено с 12px */
+    font-size: 0.95rem; /* Уменьшено с 1rem */
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: var(--white-blue);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--light-blue);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 35px; /* Уменьшено с 40px */
+}
+
+.warning {
+    background: rgba(255, 100, 100, 0.1);
+    border: 2px solid rgba(255, 100, 100, 0.3);
+    border-radius: 15px;
+    padding: 22px; /* Уменьшено с 25px */
+    margin-bottom: 25px; /* Уменьшено с 30px */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.warning i {
+    color: var(--red);
+    font-size: 22px; /* Уменьшено с 24px */
+    flex-shrink: 0;
+}
+
+.warning p {
+    font-size: 0.95rem; /* Уменьшено с 1rem */
+    line-height: 1.5;
+}
+
+.copyright {
+    text-align: center;
+    color: var(--white-blue);
+    font-size: 0.85rem; /* Уменьшено с 0.9rem */
+}
+
+.copyright p {
+    margin-bottom: 8px; /* Уменьшено с 10px */
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+    
+    .section-with-image {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .content-card {
+        padding: 35px 25px;
+    }
+    
+    .multiplier-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px 0;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    nav a {
+        font-size: 1rem;
+        padding: 8px 16px;
+    }
+    
+    .hero {
+        padding: 70px 0;
+    }
+    
+    .hero h1 {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+    }
+    
+    .btn {
+        padding: 15px 35px;
+        font-size: 1rem;
+    }
+    
+    .multiplier-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .multiplier-value {
+        font-size: 2.5rem;
+        min-height: 50px;
+    }
+    
+    .multiplier-value:not([data-target]) {
+        font-size: 2rem; /* Еще меньше для мобильных */
+    }
+    
+    .multiplier-label {
+        font-size: 0.9rem;
+    }
+    
+    .multiplier-card {
+        min-height: 160px;
+        padding: 25px 15px;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    .section-title p {
+        font-size: 1rem;
+    }
+    
+    .card-title h2 {
+        font-size: 1.8rem;
+    }
+    
+    .play-content h2 {
+        font-size: 2rem;
+    }
+    
+    .play-content p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+    
+    .bonus-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
